@@ -17,9 +17,11 @@ if(await _arsemiCore.ConnectMicrocontrollerAsync() != MessageParsing.ConnectionR
 
 // _arsemiCore.FinishSetup(); // finishes the setup and sends sensor data to the microcontroller, is not working so this setup must be done manually
 
-await ConfigSaver.GenerateGlobals(_arsemiCore, PathToConfigDirectory); // Generate the globals file for accessing the sensorIds, must only be done once but is still recommended to do every time you build the project to mitigate errors later on, when the sensor's order or count is changed
+// Generate the globals file for accessing the sensorIds, must only be done once but is still recommended to do it
+// every time you build the project to mitigate errors later on, when the sensor's order or count is changed
+await ConfigSaver.GenerateGlobals(_arsemiCore, PathToConfigDirectory);
 _arsemiCore.StartLoop(); // Start the execution and processing of Arsemi-Core
-_arsemiCore.EventReceived += HandleEvent; // Handle Events
+_arsemiCore.EventReceived += HandleEvent; // Connect to own handling function to process the added events
 ```
 
 # Event handling
